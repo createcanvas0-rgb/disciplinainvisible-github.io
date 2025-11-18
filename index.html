@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Título con el nuevo nombre del libro -->
+    <title>CÓMO MANTENER LA DISCIPLINA CUANDO NADIE TE VE | Ebook Premium</title>
+    
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuración del font Inter y colores personalizados (TOQUE ELEGANTE) -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d0d0d; /* Fondo NEGRO PROFUNDO */
+            color: #f3f4f6; /* Texto principal GRIS MUY CLARO */
+        }
+        
+        /* ORO / DORADO (Acento, Premium) */
+        .color-accent-gold {
+            color: #FFD700; /* Gold */
+        }
+        .bg-accent-gold {
+            background-color: #FFD700;
+        }
+        
+        /* GRIS OSCURO / CARBÓN SUTIL */
+        .bg-secondary-dark {
+            background-color: #1a1a1a; 
+        }
+
+        /* ROJO DE URGENCIA (Borgoña/Oscuro) */
+        .color-danger-burgundy {
+            color: #991b1b; 
+        }
+        .border-danger-burgundy {
+            border-color: #991b1b;
+        }
+        .bg-danger-burgundy {
+            background-color: #7f1d1d; /* Para el fondo del contador */
+        }
+
+        /* --- BOTÓN PREMIUM (DORADO/NEGRO con Pulso Sutil) --- */
+        .cta-button-premium {
+            background-color: #FFD700; 
+            color: #0d0d0d; 
+            font-weight: 900; 
+            border: 2px solid #FFD700; 
+            box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: pulse-gold-subtle 2s infinite;
+        }
+        .cta-button-premium:hover {
+            animation: none; 
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.8); 
+            transform: translateY(-3px) scale(1.02); 
+            background-color: #ffe873;
+        }
+        @keyframes pulse-gold-subtle {
+            0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.5); }
+            70% { box-shadow: 0 0 0 8px rgba(255, 215, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
+        }
+        /* --- FIN BOTÓN PREMIUM --- */
+
+        /* Bloque de PRECIO OFERTA con borde dorado/rojo */
+        .offer-price-block {
+            border: 2px solid #FFD700;
+            background-color: #1a1a1a;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        /* --- Animación de JITTER para el precio de oferta --- */
+        .price-pop {
+            display: inline-block;
+            animation: price-jitter 0.8s ease-in-out 1;
+        }
+        @keyframes price-jitter {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.05) rotate(0.5deg); }
+            50% { transform: scale(1.05) rotate(-0.5deg); }
+            75% { transform: scale(1.05) rotate(0.5deg); }
+        }
+        /* --- FIN JITTER --- */
+
+        /* --- ESTILOS DE CUENTA REGRESIVA --- */
+        .countdown-container {
+            background-color: #1a1a1a; 
+            border: 2px solid #991b1b; 
+            box-shadow: 0 0 15px rgba(153, 27, 27, 0.6); 
+        }
+        .countdown-segment {
+            background-color: #0d0d0d; 
+            border-radius: 0.5rem; 
+            border: 1px solid #991b1b; 
+            padding: 0.75rem 0.5rem; 
+            min-width: 4rem; 
+            color: #fef2f2; 
+        }
+        .countdown-digit {
+            font-weight: 900;
+            color: #ef4444; /* Rojo para las cifras de urgencia */
+            text-shadow: 0 0 5px rgba(239, 68, 68, 0.6);
+        }
+        .countdown-separator {
+            color: #FFD700; 
+        }
+
+        /* Estilos de las tarjetas y garantía */
+        .card-dark {
+            background-color: #1a1a1a; 
+            border: 1px solid #374151; 
+            transition: border-color 0.3s ease, transform 0.3s ease;
+        }
+        .card-dark:hover {
+            border-color: #FFD700; 
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(255, 215, 0, 0.1); 
+        }
+        .guarantee-block {
+            background-color: #1a1a1a; 
+            border: 3px solid #FFD700; 
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.4); 
+        }
+        
+        /* Estilos para Testimonios */
+        .testimonial-card {
+            background-color: #1a1a1a; 
+            border: 1px solid #374151;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        .testimonial-card:hover {
+            transform: scale(1.02);
+        }
+        .testimonial-quote {
+            color: #FFD700; 
+        }
+
+        /* Estilos del Test de Diagnóstico */
+        .test-container {
+            background-color: #1a1a1a;
+            border: 2px solid #FFD700;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+        }
+        .test-option:hover {
+            background-color: #374151;
+            border-color: #FFD700;
+        }
+        .progress-bar {
+            height: 8px;
+            background-color: #374151;
+        }
+        .progress-fill {
+            transition: width 0.3s ease-in-out;
+            background-color: #FFD700;
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Estilos para FAQ (Acordeón Simple) */
+        .faq-item {
+            border-bottom: 1px solid #374151;
+        }
+        .faq-header {
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .faq-header:hover {
+            color: #FFD700;
+        }
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+        }
+        .faq-content.open {
+            max-height: 300px; /* Suficiente altura para el contenido */
+        }
+        
+        /* --- SECCIÓN: ESCASEZ (LIMITED STOCK) --- */
+        .scarcity-block {
+            background: linear-gradient(135deg, #1a1a1a, #0d0d0d); /* Degradado sutil */
+            border: 4px solid #991b1b; /* Borde rojo borgoña para peligro */
+            box-shadow: 0 0 30px rgba(153, 27, 27, 0.7); /* Sombra intensa de peligro */
+            animation: flicker-shadow 4s infinite alternate; /* Animación sutil */
+        }
+        /* Animación de sombra de escasez */
+        @keyframes flicker-shadow {
+            0% { box-shadow: 0 0 20px rgba(153, 27, 27, 0.5); }
+            100% { box-shadow: 0 0 40px rgba(153, 27, 27, 0.9); }
+        }
+        .scarcity-number {
+            font-size: 6rem;
+            line-height: 1;
+            font-weight: 900;
+            color: #ef4444; /* Rojo fuerte para el número */
+            text-shadow: 0 0 10px #7f1d1d;
+        }
+        /* --- FIN SECCIÓN ESCASEZ --- */
+        
+        /* --- SECCIÓN DE DOBLE CAMINO (Pain vs Pleasure) --- */
+        .path-pain {
+            background-color: #7f1d1d; /* Rojo Borgoña */
+            border: 3px solid #ef4444; 
+        }
+        .path-pleasure {
+            background-color: #1a1a1a; /* Gris Oscuro */
+            border: 3px solid #FFD700;
+        }
+
+
+        /* Ocultar CTA flotante al inicio */
+        .floating-cta {
+            transform: translateY(100%);
+            opacity: 0;
+            transition: transform 0.5s ease-out, opacity 0.5s ease-out;
+        }
+        /* Mostrar CTA flotante después de hacer scroll */
+        .floating-cta.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar (Elegante y Discreto, con logo más impactante) -->
+    <header class="p-4 border-b border-gray-800 bg-secondary-dark sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <!-- LOGO TEXTUAL MÁS LLAMATIVO -->
+            <div class="text-2xl font-black tracking-wider flex items-baseline">
+                <span class="text-white">DISCIPLINA</span>
+                <span class="color-accent-gold ml-2 mr-1">|</span>
+                <span class="color-accent-gold text-lg italic font-extrabold -mt-1">INVISIBLE</span>
+            </div>
+            
+            <!-- ACCIÓN RÁPIDA (Más llamativa y urgente) -->
+            <a href="#offer-section" class="bg-danger-burgundy color-accent-gold px-4 py-2 text-sm font-black uppercase rounded-lg hover:bg-red-900 transition duration-300 border-2 border-accent-gold/50 shadow-md">
+                ACCESO INMEDIATO ⚡️
+            </a>
+        </div>
+    </header>
+
+    <!-- Sección Principal (Hero) - ENFOQUE DIRECTO Y DE ALTO VALOR -->
+    <section class="py-20 md:py-32 bg-black">
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
+            
+            <!-- Columna de Texto, Título y Valor -->
+            <div class="lg:order-1 order-2">
+
+                <!-- TÍTULO DE IMPACTO -->
+                <h2 class="mt-0 text-5xl md:text-6xl lg:text-7xl font-black leading-tight text-white text-left">
+                    EL PODER DE CUMPLIR TUS PROMESAS CUANDO <span class="color-accent-gold">NADIE TE VE</span>
+                </h2>
+                
+                <!-- Cuerpo del mensaje. Se asegura de usar la clase 'font-extrabold' en lugar de asteriscos. -->
+                <p class="mt-6 text-xl md:text-2xl text-gray-400 text-left leading-relaxed">
+                    Este no es un libro de motivación. Es el <span class="font-bold text-white">sistema de ingeniería de la acción</span> diseñado para eliminar la negociación interna y hacer que lo correcto sea automático.
+                    <br> Tu disciplina dejará de depender de las emociones.
+                </p>
+
+                <!-- CTA Principal con sombra Sutil (Punto de quiebre de la venta) -->
+                <a href="#offer-section" class="mt-10 inline-block px-10 py-4 text-xl font-extrabold cta-button-premium rounded-xl shadow-2xl">
+                    SÍ, QUIERO EL SISTEMA DE DISCIPLINA INVISIBLE
+                </a>
+
+                <p class="mt-4 text-sm text-gray-500 text-left italic">
+                    Garantía de 7 días. Acceso instantáneo.
+                </p>
+
+            </div>
+
+            <!-- Columna de Imagen (Placeholder del Ebook) -->
+            <div class="flex justify-center lg:justify-end lg:order-2 order-1">
+                <div class="w-full max-w-sm p-4 bg-secondary-dark rounded-2xl shadow-2xl border border-gray-700">
+                    <!-- Placeholder de la portada elegante -->
+                   <img src="imagenes/ebook.png" 
+                 alt="Portada del Ebook CÓMO MANTENER LA DISCIPLINA CUANDO NADIE TE VE" 
+                  class="w-full h-auto rounded-lg shadow-2xl border-4 border-accent-gold hover:scale-[1.01] transition duration-300"
+               onerror="this.onerror=null; this.src='https://placehold.co/400x550/1a1a1a/FFD700?text=PORTADA';"
+>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- BLOQUE DE DOLOR Y CONEXIÓN (ATENCIÓN) -->
+    <section class="py-16 bg-secondary-dark border-t border-b border-gray-800">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <p class="text-3xl md:text-4xl font-black text-white leading-snug">
+                ¿Estás cansado del ciclo de <span class="color-danger-burgundy">empezar fuerte</span>, perder la motivación a la semana y volver a <span class="color-danger-burgundy">sentir culpa</span>?
+            </p>
+            <p class="text-xl md:text-2xl text-gray-400 mt-4">
+                La disciplina basada en la emoción siempre falla. Necesitas un sistema que funcione incluso cuando no tengas ganas.
+            </p>
+            <a href="#offer-section" class="mt-6 inline-block text-lg font-bold color-accent-gold hover:underline">
+                Aprende el sistema que el 90% ignora.
+            </a>
+        </div>
+    </section>
+
+    <!-- NUEVA SECCIÓN: ¿PARA QUIÉN ES ESTO? (Aumenta la Identificación) -->
+    <section class="py-20 md:py-28 bg-black">
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-start">
+            <!-- Columna de Texto - Título -->
+            <div class="lg:sticky lg:top-24">
+                <h3 class="text-4xl md:text-5xl font-black leading-tight mb-6">
+                    ¿PARA QUIÉN FUE CREADO EL SISTEMA <span class="color-accent-gold">DISCIPLINA INVISIBLE</span>?
+                </h3>
+                <p class="text-xl text-gray-400 mb-8">
+                    Si te identificas con <span class="font-bold text-white">al menos dos</span> de estos puntos, este sistema eliminará la resistencia que te está costando dinero, tiempo y paz mental.
+                </p>
+                <a href="#offer-section" class="inline-block px-8 py-3 text-lg font-bold bg-danger-burgundy color-accent-gold rounded-xl hover:bg-red-900 transition duration-300 shadow-xl">
+                    ¡Mi problema está aquí!
+                </a>
+            </div>
+
+            <!-- Columna de Viñetas de Dolor -->
+            <div class="space-y-4">
+                
+                <!-- Viñeta 1 -->
+                <div class="p-6 rounded-xl card-dark flex items-start">
+                    <span class="text-2xl mr-4 color-danger-burgundy font-extrabold">&#10008;</span>
+                    <div>
+                        <p class="text-xl font-bold text-white">El ETERNO PROCASTINADOR</p>
+                        <p class="text-gray-400">Sabes qué hacer y cómo hacerlo, pero la inercia del inicio es una pared que nunca logras escalar.</p>
+                    </div>
+                </div>
+
+                <!-- Viñeta 2 -->
+                <div class="p-6 rounded-xl card-dark flex items-start">
+                    <span class="text-2xl mr-4 color-danger-burgundy font-extrabold">&#10008;</span>
+                    <div>
+                        <p class="text-xl font-bold text-white">LA FUERZA DE VOLUNTAD FATIGADA</p>
+                        <p class="text-gray-400">Dependes de la motivación heroica, y cuando se acaba a mitad de semana, abandonas la rutina con culpa.</p>
+                    </div>
+                </div>
+
+                <!-- Viñeta 3 -->
+                <div class="p-6 rounded-xl card-dark flex items-start">
+                    <span class="text-2xl mr-4 color-danger-burgundy font-extrabold">&#10008;</span>
+                    <div>
+                        <p class="text-xl font-bold text-white">EL BUSCADOR DE SECRECETOS</p>
+                        <p class="text-gray-400">Has comprado 10 libros y cursos. Tienes la información, pero te falta el sistema para implementarla.</p>
+                    </div>
+                </div>
+                
+                <!-- Viñeta 4 -->
+                <div class="p-6 rounded-xl card-dark flex items-start">
+                    <span class="text-2xl mr-4 color-danger-burgundy font-extrabold">&#10008;</span>
+                    <div>
+                        <p class="text-xl font-bold text-white">EL FRUSTRADO POR LA CULPA</p>
+                        <p class="text-gray-400">Tus promesas incumplidas se acumulan, erosionando tu confianza personal y haciéndote sentir un fraude.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 2: 4 Pilares (Beneficios clave) - GRIS CARBÓN -->
+    <section class="py-20 md:py-28 bg-black">
+        <div class="max-w-7xl mx-auto px-6">
+            <h3 class="text-4xl md:text-5xl font-extrabold text-center mb-16 text-white leading-tight">
+                LA DISCIPLINA ES UNA CONSTRUCCIÓN. <span class="color-accent-gold">NO UN DON</span>.
+            </h3>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- Pilar 1: Mente -->
+                <div class="p-6 rounded-xl card-dark text-left shadow-lg">
+                    <div class="text-3xl font-black color-accent-gold mb-3">01</div>
+                    <h4 class="text-xl font-extrabold mb-3 text-white">ELIMINA EL AUTOSABOTAJE</h4>
+                    <p class="text-gray-400">Reconecta tu mente para superar la resistencia sin necesidad de "fuerza de voluntad". La inacción se vuelve incómoda.</p>
+                </div>
+
+                <!-- Pilar 2: Sistema -->
+                <div class="p-6 rounded-xl card-dark text-left shadow-lg">
+                    <div class="text-3xl font-black color-accent-gold mb-3">02</div>
+                    <h4 class="text-xl font-extrabold mb-3 text-white">SISTEMA INFALIBLE Y AUTOMÁTICO</h4>
+                    <p class="text-gray-400">Diseña un entorno que te obligue a ganar. Crea un "Sistema Sucio" donde la ejecución es la única métrica posible.</p>
+                </div>
+
+                <!-- Pilar 3: Emociones -->
+                <div class="p-6 rounded-xl card-dark text-left shadow-lg">
+                    <div class="text-3xl font-black color-accent-gold mb-3">03</div>
+                    <h4 class="text-xl font-extrabold mb-3 text-white">DOMINIO EMOCIONAL</h4>
+                    <p class="text-gray-400">Transforma el miedo y la pereza en combustible. Las emociones dejan de dictar tus acciones y se convierten en herramientas.</p>
+                </div>
+
+                <!-- Pilar 4: Identidad -->
+                <div class="p-6 rounded-xl card-dark text-left shadow-lg">
+                    <div class="text-3xl font-black color-accent-gold mb-3">04</div>
+                    <h4 class="text-xl font-extrabold mb-3 text-white">FORJA TU NUEVA IDENTIDAD</h4>
+                    <p class="text-gray-400">La disciplina se integra en tu ser. Ya no "luchas" por ser disciplinado, simplemente "eres" alguien que cumple sus promesas.</p>
+                </div>
+            </div>
+            
+            <div class="mt-16 text-center">
+                 <a href="#offer-section" class="inline-block px-8 py-3 text-lg font-bold bg-white text-black rounded-xl hover:bg-gray-200 transition duration-300 shadow-xl">
+                    Ver Oferta Exclusiva Ahora
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- NUEVA SECCIÓN: CONTENIDO DEL SISTEMA (Aumenta Valor Percibido) -->
+    <section class="py-20 md:py-28 bg-secondary-dark border-t border-b border-gray-800">
+        <div class="max-w-4xl mx-auto px-6">
+            <h3 class="text-4xl md:text-5xl font-black text-center text-white mb-12 uppercase leading-tight">
+                VISIÓN INTERNA: <span class="color-accent-gold">LO QUE APRENDERÁS EXACTAMENTE</span>
+            </h3>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                
+                <!-- Módulo 1 -->
+                <div class="p-5 rounded-xl bg-black border border-gray-700 shadow-lg">
+                    <p class="text-lg font-extrabold color-accent-gold mb-2">MÓDULO 1: El Cerebro Silencioso</p>
+                    <ul class="text-gray-400 space-y-2 list-disc list-inside">
+                        <li>La verdad sobre la **Fuerza de Voluntad** (y por qué no debes usarla).</li>
+                        <li>El *Protocolo de 5 Segundos* para vencer la resistencia del inicio.</li>
+                        <li>Cómo el **Miedo a la Incoherencia** se convierte en tu motor.</li>
+                    </ul>
+                </div>
+
+                <!-- Módulo 2 -->
+                <div class="p-5 rounded-xl bg-black border border-gray-700 shadow-lg">
+                    <p class="text-lg font-extrabold color-accent-gold mb-2">MÓDULO 2: El Sistema Sucio</p>
+                    <ul class="text-gray-400 space-y-2 list-disc list-inside">
+                        <li>Diseño de entorno para **eliminar el 90%** de las distracciones.</li>
+                        <li>La regla de la **Mínima Fricción** para tareas importantes.</li>
+                        <li>Creación de **Contratos de Disciplina** inquebrantables.</li>
+                    </ul>
+                </div>
+                
+                <!-- Módulo 3 -->
+                <div class="p-5 rounded-xl bg-black border border-gray-700 shadow-lg">
+                    <p class="text-lg font-extrabold color-accent-gold mb-2">MÓDULO 3: El Dominio Emocional</p>
+                    <ul class="text-gray-400 space-y-2 list-disc list-inside">
+                        <li>Técnicas de **Reconocimiento y Uso** del Miedo y la Pereza.</li>
+                        <li>Cómo **reemplazar el placer inmediato** con la satisfacción profunda.</li>
+                        <li>El método para **reiniciar** tu racha sin sentir culpa.</li>
+                    </ul>
+                </div>
+
+                <!-- Módulo 4 -->
+                <div class="p-5 rounded-xl bg-black border border-gray-700 shadow-lg">
+                    <p class="text-lg font-extrabold color-accent-gold mb-2">MÓDULO 4: La Identidad Invisible</p>
+                    <ul class="text-gray-400 space-y-2 list-disc list-inside">
+                        <li>El cambio de **Ser -> Hacer -> Tener** (la clave de la constancia).</li>
+                        <li>El ejercicio de la **Fortaleza Silenciosa** para el crecimiento interno.</li>
+                        <li>Cómo **ser la persona disciplinada** en tu subconsciente.</li>
+                    </ul>
+                </div>
+
+            </div>
+            
+            <p class="text-center text-gray-500 italic mt-8 text-sm">Todo esto comprimido en un sistema directo y accionable, sin relleno.</p>
+        </div>
+    </section>
+
+    <!-- SECCIÓN INTERACTIVA: TEST DE DIAGNÓSTICO DE DISCIPLINA -->
+    <section class="py-20 md:py-28 bg-black border-t border-b border-gray-800">
+        <div class="max-w-4xl mx-auto px-6">
+            <h3 class="text-4xl md:text-5xl font-black text-center text-white mb-6 uppercase leading-tight">
+                TEST: ¿QUÉ PILAR DE LA DISCIPLINA <span class="color-danger-burgundy">TE ESTÁ FALLANDO</span>?
+            </h3>
+            <p class="text-xl md:text-2xl text-gray-400 text-center mb-10">
+                Contesta estas 5 preguntas para diagnosticar la raíz de tu procrastinación.
+            </p>
+
+            <div id="test-app" class="p-8 rounded-2xl test-container mx-auto">
+                
+                <!-- Barra de Progreso -->
+                <div class="mb-6">
+                    <p class="text-sm font-semibold color-accent-gold mb-2" id="progress-text">Pregunta 1 de 5</p>
+                    <div class="w-full progress-bar rounded-full">
+                        <div id="progress-bar" class="progress-fill h-2 rounded-full" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Pantalla de Pregunta -->
+                <div id="quiz-screen" class="fade-in">
+                    <h2 id="question-text" class="text-2xl font-semibold text-white mb-6"></h2>
+                    
+                    <div id="options-container" class="space-y-4">
+                        <!-- Opciones se inyectarán aquí -->
+                    </div>
+                </div>
+
+                <!-- Pantalla de Resultado (Oculta) -->
+                <div id="result-screen" class="hidden fade-in text-center">
+                    <h2 class="text-3xl font-bold text-white mb-4">TU DIAGNÓSTICO ES:</h2>
+                    
+                    <div class="p-6 bg-black rounded-lg border-2 border-danger-burgundy">
+                        <p class="text-2xl font-extrabold mb-2 color-accent-gold" id="result-pillar"></p>
+                        <p class="text-xl font-bold color-danger-burgundy mb-4" id="result-title"></p>
+                        <p class="text-gray-400 mb-6" id="result-message"></p>
+                    </div>
+
+                    <a href="#offer-section" class="mt-8 cta-button-premium w-full py-3 text-xl font-black rounded-lg block transition duration-300">
+                        SÍ, NECESITO EL SISTEMA PARA ARREGLAR ESTE PILAR
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN: ESCASEZ (COPIAS LIMITADAS) - REFORZADA -->
+    <section class="py-16 md:py-20 bg-secondary-dark">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="scarcity-block p-8 rounded-2xl text-center">
+                <p class="text-lg font-bold color-danger-burgundy uppercase tracking-widest mb-2">
+                    ¡ADVERTENCIA DE STOCK! NO ES PARA SIEMPRE
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-8">
+                    
+                    <div class="flex items-baseline">
+                         <span class="scarcity-number">17</span>
+                         <span class="text-4xl font-extrabold text-white ml-2 self-end mb-4">COPIAS</span>
+                    </div>
+
+                    <div class="flex-grow text-left sm:text-center">
+                        <p class="text-3xl md:text-4xl font-black text-white leading-tight">
+                            QUEDAN SOLO <span class="color-danger-burgundy">17 ACCESOS DISPONIBLES</span>
+                        </p>
+                        <p class="text-lg text-gray-400 mt-2 font-medium">
+                            La versión Beta con este precio exclusivo no se volverá a abrir cuando se agoten estos accesos.
+                        </p>
+                    </div>
+
+                </div>
+                
+                <!-- Botón CTA para la escasez -->
+                <a href="#offer-section" class="mt-8 inline-block px-10 py-4 text-xl font-extrabold cta-button-premium rounded-xl shadow-2xl animate-pulse">
+                    ASEGURAR MI COPIA DE $9.99 AHORA
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- FIN SECCIÓN: ESCASEZ -->
+    
+    <!-- NUEVA SECCIÓN: EL CAMINO DUAL (Pain vs. Pleasure) -->
+    <section class="py-20 md:py-28 bg-black">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h3 class="text-4xl md:text-5xl font-black text-white mb-12">
+                ¿QUÉ CAMINO VAS A <span class="color-accent-gold">ELEGIR HOY</span>?
+            </h3>
+            
+            <div class="grid lg:grid-cols-2 gap-8 text-left">
+                
+                <!-- Columna 1: DOLOR (Vida sin disciplina) -->
+                <div class="p-8 rounded-xl path-pain shadow-2xl">
+                    <h4 class="text-3xl font-black text-white mb-4 flex items-center">
+                        <span class="text-5xl mr-3">❌</span> SEGUIR EN EL CICLO DE LA CULPA
+                    </h4>
+                    <p class="text-gray-200 text-lg mb-4">
+                        Esto es lo que te espera si no implementas un sistema real:
+                    </p>
+                    <ul class="space-y-3 text-lg font-medium text-gray-100">
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 mr-3 text-red-300 flex-shrink-0 mt-1" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"/></svg>
+                            **Pérdida de Autoestima:** Cada día no cumplido erosiona tu confianza.
+                        </li>
+                        <li class="flex items-start">
+                             <svg class="w-6 h-6 mr-3 text-red-300 flex-shrink-0 mt-1" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"/></svg>
+                            **Resultados Aplazados:** Tus metas (físicas, financieras, profesionales) se quedan en "algún día".
+                        </li>
+                        <li class="flex items-start">
+                             <svg class="w-6 h-6 mr-3 text-red-300 flex-shrink-0 mt-1" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"/></svg>
+                            **Dependencia Externa:** Siempre necesitarás que alguien te diga qué hacer o te motive.
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Columna 2: PLACER (Vida con Disciplina Invisible) -->
+                <div class="p-8 rounded-xl path-pleasure shadow-2xl">
+                    <h4 class="text-3xl font-black text-white mb-4 flex items-center">
+                        <span class="text-5xl mr-3 color-accent-gold">✅</span> VIVIR EN FORTALEZA SILENCIOSA
+                    </h4>
+                    <p class="text-gray-200 text-lg mb-4">
+                        Esto es lo que obtienes con la Disciplina Invisible:
+                    </p>
+                    <ul class="space-y-3 text-lg font-medium text-gray-100">
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 mr-3 text-yellow-300 flex-shrink-0 mt-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                            **Paz Mental:** Sabes que, pase lo que pase, cumplirás contigo mismo.
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 mr-3 text-yellow-300 flex-shrink-0 mt-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                            **Resultados Consistentes:** El sistema te impulsa hacia adelante, incluso en días malos.
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 mr-3 text-yellow-300 flex-shrink-0 mt-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                            **Independencia:** Te conviertes en tu propia fuente inagotable de acción.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <a href="#offer-section" class="mt-12 inline-block px-10 py-4 text-xl font-extrabold cta-button-premium rounded-xl shadow-2xl">
+                ELIGE EL CAMINO DE LA DISCIPLINA INVISIBLE AHORA
+            </a>
+            
+        </div>
+    </section>
+    
+    <!-- BLOQUE: TESTIMONIOS (PRUEBA SOCIAL) -->
+    <section class="py-20 md:py-28 bg-black">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h3 class="text-4xl md:text-5xl font-black text-white mb-12">
+                "NO ES MOTIVACIÓN. ES UN SISTEMA." <span class="color-accent-gold">LO DICEN ELLOS.</span>
+            </h3>
+            
+            <div class="grid md:grid-cols-3 gap-8 text-left">
+                <!-- Testimonio 1 -->
+                <div class="p-6 rounded-xl testimonial-card">
+                    <p class="text-lg italic text-gray-300 relative mb-4">
+                        <span class="text-6xl absolute top-[-10px] left-[-15px] testimonial-quote opacity-20">"</span>
+                        Antes, mi disciplina duraba 3 días. Ahora, con el 'Sistema Sucio', lo hago sin pensarlo. Es la primera vez que mantengo una rutina por 30 días seguidos.
+                    </p>
+                    <div class="flex items-center mt-4 pt-3 border-t border-gray-700">
+                        <img src="https://placehold.co/40x40/FFD700/0d0d0d?text=J" alt="Avatar Juan P." class="rounded-full mr-3">
+                        <div>
+                            <p class="font-bold color-accent-gold text-sm">Juan P.</p>
+                            <p class="text-xs text-gray-500">Emprendedor Digital, 32</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonio 2 -->
+                <div class="p-6 rounded-xl testimonial-card">
+                    <p class="text-lg italic text-gray-300 relative mb-4">
+                        <span class="text-6xl absolute top-[-10px] left-[-15px] testimonial-quote opacity-20">"</span>
+                        Dejé de luchar con mi fuerza de voluntad. El enfoque en la 'Identidad' es un cambio de juego. Simplemente actúo como la persona disciplinada que quiero ser.
+                    </p>
+                    <div class="flex items-center mt-4 pt-3 border-t border-gray-700">
+                        <img src="https://placehold.co/40x40/FFD700/0d0d0d?text=A" alt="Avatar Andrea M." class="rounded-full mr-3">
+                        <div>
+                            <p class="font-bold color-accent-gold text-sm">Andrea M.</p>
+                            <p class="text-xs text-gray-500">Diseñadora Freelance, 27</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonio 3 -->
+                <div class="p-6 rounded-xl testimonial-card">
+                    <p class="text-lg italic text-gray-300 relative mb-4">
+                        <span class="text-6xl absolute top-[-10px] left-[-15px] testimonial-quote opacity-20">"</span>
+                        El libro es directo y sin relleno motivacional. Pura ingeniería de la acción. La mejor inversión que he hecho para mi consistencia personal. Gracias.
+                    </p>
+                    <div class="flex items-center mt-4 pt-3 border-t border-gray-700">
+                        <img src="https://placehold.co/40x40/FFD700/0d0d0d?text=R" alt="Avatar Ricardo G." class="rounded-full mr-3">
+                        <div>
+                            <p class="font-bold color-accent-gold text-sm">Ricardo G.</p>
+                            <p class="text-xs text-gray-500">Ingeniero de Software, 40</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <a href="#offer-section" class="mt-12 inline-block text-lg font-bold color-accent-gold hover:underline">
+                Únete a cientos de lectores que están cumpliendo sus promesas.
+            </a>
+        </div>
+    </section>
+
+    
+    <!-- BLOQUE: AUTORIDAD (CREDIBILIDAD) -->
+    <section class="py-20 md:py-28 text-center bg-black">
+        <div class="max-w-4xl mx-auto px-6">
+            <h3 class="text-4xl md:text-5xl font-black text-white mb-6">
+                EL MÉTODO <span class="color-accent-gold">COMPROBADO</span>
+            </h3>
+            <p class="text-lg md:text-xl text-gray-400 mt-4 leading-relaxed">
+                El sistema **Disciplina Invisible** no se basa en consejos motivacionales, sino en principios de psicología conductual y neurociencia aplicada. Fue desarrollado y refinado durante tres años para eliminar la dependencia de la "fuerza de voluntad" y centrarse en la **ingeniería de sistemas**. Miles de personas han utilizado este marco para transformar su consistencia sin esfuerzo heroico.
+            </p>
+            <div class="mt-6 text-center">
+                <a href="#offer-section" class="inline-block px-8 py-3 text-lg font-bold bg-white text-black rounded-xl hover:bg-gray-200 transition duration-300 shadow-xl">
+                    Última Oportunidad
+                </a>
+            </div>
+        </div>
+    </section>
+
+    
+    <!-- SECCIÓN DE RUPTURA: LA OFERTA TENTADORA (Máximo contraste y urgencia) -->
+    <section id="offer-section" class="py-20 md:py-28 text-center bg-secondary-dark border-y-8 border-accent-gold/50 shadow-2xl">
+        <div class="max-w-4xl mx-auto px-6">
+            
+            <h3 class="text-3xl md:text-5xl font-black text-white mb-6 uppercase tracking-wider">
+                ESTE ES EL MOMENTO DE <span class="color-accent-gold">ACTUAR EN SILENCIO</span>
+            </h3>
+            
+            <!-- Bloque del Precio OFERTA con Precio Tachado (Elegante) -->
+            <div class="mt-10 p-6 offer-price-block rounded-xl text-center">
+                <p class="text-xl md:text-2xl font-bold text-white uppercase tracking-widest mb-4">
+                    PRECIO POR INTRODUCCIÓN Y ACCESO ESPECIAL
+                </p>
+                <div class="flex items-center justify-center space-x-6 mb-4">
+                    <!-- Precio Tachado de Mayor Valor -->
+                    <div class="text-2xl md:text-3xl font-semibold text-gray-500 price-strikethrough">
+                        <span class="line-through">$24.99 USD</span>
+                    </div>
+                    <!-- Precio de Oferta de $9.99 (Con Jitter para Pop!) -->
+                    <div class="flex items-baseline price-pop">
+                        <span class="text-4xl font-bold color-accent-gold mr-1">USD</span>
+                        <span class="text-8xl font-black color-accent-gold leading-none tracking-tighter">
+                            9
+                        </span>
+                        <span class="text-4xl font-bold color-accent-gold self-start mt-4">
+                            .99
+                        </span>
+                    </div>
+                </div>
+                <!-- Etiqueta de Ahorro con fondo ROJO/BORGOÑA -->
+                <p class="text-lg font-bold text-white uppercase tracking-wider bg-danger-burgundy px-4 py-1.5 rounded-full inline-block">
+                    TU AHORRO ES DE MÁS DE 60% DEL PRECIO REGULAR.
+                </p>
+            </div>
+            
+            <!-- Cuenta Regresiva (Elegante pero Urgente) -->
+            <div class="mt-8 p-5 countdown-container rounded-xl text-center">
+                <p class="text-xl font-extrabold color-danger-burgundy uppercase tracking-widest mb-4">
+                    ESTE NIVEL DE ACCESO TERMINA EN:
+                </p>
+                <div id="countdown" class="flex justify-center space-x-3 text-white">
+                    <!-- Horas -->
+                    <div class="countdown-segment shadow-xl">
+                        <span id="hours" class="block text-4xl md:text-6xl leading-none countdown-digit">00</span>
+                        <span class="block text-xs md:text-sm font-medium uppercase mt-1 text-gray-400">Horas</span>
+                    </div>
+                    <!-- Separador -->
+                    <div class="text-4xl md:text-6xl font-extrabold countdown-separator pt-2">:</div>
+                    <!-- Minutos -->
+                    <div class="countdown-segment shadow-xl">
+                        <span id="minutes" class="block text-4xl md:text-6xl leading-none countdown-digit">00</span>
+                        <span class="block text-xs md:text-sm font-medium uppercase mt-1 text-gray-400">Minutos</span>
+                    </div>
+                    <!-- Separador -->
+                    <div class="text-4xl md:text-6xl font-extrabold countdown-separator pt-2">:</div>
+                    <!-- Segundos -->
+                    <div class="countdown-segment shadow-xl" id="seconds-segment">
+                        <span id="seconds" class="block text-4xl md:text-6xl leading-none countdown-digit">00</span>
+                        <span class="block text-xs md:text-sm font-medium uppercase mt-1 text-gray-400">Segundos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Botón de Descuento (CTA Principal DORADO) -->
+            <div class="mt-10 text-left">
+                <!-- IMPORTANTE: Reemplaza '#' con tu link de Hotmart (checkout con descuento) -->
+                <a href="#" class="cta-button-premium inline-block px-12 py-5 text-xl md:text-2xl font-black rounded-xl uppercase tracking-wider w-full text-center" role="button">
+                    ACCESO INMEDIATO AL SISTEMA POR SOLO $9.99
+                </a>
+                <!-- TEXTO DE SEGURIDAD CENTRADO -->
+                <p class="mt-3 text-sm text-gray-500 text-center">Venta segura y entrega instantánea vía Hotmart. Garantía incondicional de 7 días.</p>
+            </div>
+
+        </div>
+    </section>
+    
+    <!-- SECCIÓN 4: BLOQUE DE GARANTÍA REFORZADO -->
+    <section class="py-20 md:py-28 text-center bg-black border-t border-b border-gray-800">
+        <div class="max-w-4xl mx-auto px-6">
+            <!-- BLOQUE DE GARANTÍA REFORZADO (Diseño ORO/NEGRO) -->
+            <div class="guarantee-block p-8 md:p-12 rounded-xl max-w-xl mx-auto shadow-2xl">
+                <div class="mb-4">
+                    <div class="flex items-center justify-center mb-4">
+                        <!-- Ícono de Candado/Garantía -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="color-accent-gold h-12 w-12 mr-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                        <h4 class="text-3xl md:text-4xl font-extrabold text-white uppercase tracking-wider">
+                            GARANTÍA PREMIUM
+                        </h4>
+                    </div>
+                </div>
+                
+                <p class="text-2xl md:text-3xl font-black color-accent-gold tracking-tight mt-2 mb-4">
+                    TIENES 7 DÍAS PARA PROBAR EL SISTEMA
+                </p>
+                <p class="text-xl font-bold text-gray-300">
+                    O ES LA SOLUCIÓN DEFINITIVA A LA PROCRASTINACIÓN...
+                </p>
+                <p class="text-2xl font-black color-accent-gold mt-2 mb-4 tracking-tight">
+                    ...O TU DINERO ESTÁ DE VUELTA.
+                </p>
+                <p class="text-base text-gray-400 mt-4">
+                    Si después de aplicar el Pilar II (Sistema Infalible) sientes que no has mejorado tu consistencia, Hotmart procesará el reembolso sin preguntas. <span class="font-extrabold text-white">El riesgo de la inversión recae totalmente en nosotros.</span>
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- SECCIÓN FAQ - PREGUNTAS FRECUENTES (Resuelve Objecciones) -->
+    <section class="py-20 md:py-28 bg-secondary-dark border-t border-b border-gray-800">
+        <div class="max-w-4xl mx-auto px-6">
+            <h3 class="text-4xl md:text-5xl font-black text-center text-white mb-12 uppercase leading-tight">
+                PREGUNTAS <span class="color-accent-gold">FRECUENTES</span>
+            </h3>
+
+            <div class="space-y-4">
+                
+                <!-- FAQ Item 1: Contenido y Formato -->
+                <div class="faq-item">
+                    <div class="faq-header flex justify-between items-center py-4 px-2" onclick="toggleFaq(this)">
+                        <span class="text-lg font-bold text-white">¿En qué formato recibiré el libro?</span>
+                        <svg class="w-6 h-6 text-gray-400 transform transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                    <div class="faq-content py-2 px-2">
+                        <p class="text-gray-400">Recibirás el Ebook principal en formato **PDF**, compatible con todos los dispositivos (móvil, tablet, e-reader y computador). La entrega es inmediata tras la confirmación de tu pago por Hotmart.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2: Tiempo de Lectura y Aplicación -->
+                <div class="faq-item">
+                    <div class="faq-header flex justify-between items-center py-4 px-2" onclick="toggleFaq(this)">
+                        <span class="text-lg font-bold text-white">¿Cuánto tiempo me tomará leer y aplicar el sistema?</span>
+                        <svg class="w-6 h-6 text-gray-400 transform transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                    <div class="faq-content py-2 px-2">
+                        <p class="text-gray-400">El Ebook está diseñado para ser directo (alrededor de 1.5 a 2 horas de lectura). Sin embargo, la aplicación es lo importante. Puedes implementar las bases del sistema en la primera lectura y empezar a ver cambios en tu consistencia desde el primer día.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3: Diferencia con la Motivación -->
+                <div class="faq-item">
+                    <div class="faq-header flex justify-between items-center py-4 px-2" onclick="toggleFaq(this)">
+                        <span class="text-lg font-bold text-white">¿Es solo motivación disfrazada de sistema?</span>
+                        <svg class="w-6 h-6 text-gray-400 transform transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                    <div class="faq-content py-2 px-2">
+                        <p class="text-gray-400">Absolutamente no. La motivación es el punto de partida; este Ebook es el **motor de vuelo**. Nos enfocamos en la neurociencia del hábito, el diseño del entorno (Sistema) y la re-ingeniería de la Identidad, temas que la motivación ignora. Dejarás de depender de cómo te sientes para actuar.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4: La Garantía -->
+                <div class="faq-item">
+                    <div class="faq-header flex justify-between items-center py-4 px-2" onclick="toggleFaq(this)">
+                        <span class="text-lg font-bold text-white">¿Cómo funciona exactamente la garantía de 7 días?</span>
+                        <svg class="w-6 h-6 text-gray-400 transform transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                    <div class="faq-content py-2 px-2">
+                        <p class="text-gray-400">Si dentro de los 7 días posteriores a la compra sientes que el sistema no te ayuda a mejorar tu consistencia o simplemente no es para ti, puedes solicitar el reembolso a través de la plataforma Hotmart. Recibirás el 100% de tu dinero de vuelta, sin preguntas.</p>
+                    </div>
+                </div>
+                
+            </div>
+            
+            <a href="#offer-section" class="mt-12 inline-block text-lg font-bold color-accent-gold hover:underline">
+                Todo lo que necesitas está cubierto. Adquiérelo ahora.
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 border-t border-gray-800 text-center text-sm text-gray-400 bg-secondary-dark">
+        <div class="max-w-7xl mx-auto px-4">
+            <p>&copy; 2025 Disciplina Invisible. Todos los derechos reservados.</p>
+            <p class="mt-2">
+                Soporte: <a href="mailto:soportedisciplinainvisible@gmail.com" class="color-accent-gold hover:underline">soportedisciplinainvisible@gmail.com</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- CTA FLOTANTE FIJO para Móviles -->
+    <div class="fixed bottom-0 left-0 right-0 p-3 bg-secondary-dark border-t border-accent-gold/30 floating-cta sm:hidden z-50 shadow-[0_0_15px_rgba(0,0,0,0.8)]">
+        <!-- IMPORTANTE: Reemplaza '#' con tu link de Hotmart (checkout con descuento) -->
+        <a href="#offer-section" class="cta-button-premium w-full block py-3 text-lg font-black rounded-lg uppercase tracking-wider text-center" role="button">
+            ACCESO INMEDIATO AL SISTEMA POR $9.99
+        </a>
+    </div>
+
+    <!-- JavaScript para la Cuenta Regresiva (PERSISTENTE), el Test, CTA Flotante y FAQ -->
+    <script>
+        // --- Lógica del Acordeón FAQ ---
+        const toggleFaq = (header) => {
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('svg');
+
+            // Cierra todos los demás
+            document.querySelectorAll('.faq-content').forEach(c => {
+                if (c !== content && c.classList.contains('open')) {
+                    c.style.maxHeight = '0';
+                    c.classList.remove('open');
+                    c.previousElementSibling.querySelector('svg').style.transform = 'rotate(0deg)';
+                }
+            });
+
+            // Abre o cierra el actual
+            content.classList.toggle('open');
+            if (content.classList.contains('open')) {
+                icon.style.transform = 'rotate(180deg)';
+                content.style.maxHeight = content.scrollHeight + "px";
+            } else {
+                icon.style.transform = 'rotate(0deg)';
+                content.style.maxHeight = '0';
+            }
+        };
+
+
+        // --- Lógica del Test de Diagnóstico ---
+        const setupTest = () => {
+            const questions = [
+                {
+                    text: "¿Cuando intentas concentrarte, ¿el problema es tu <span class='font-bold color-accent-gold'>ambiente</span> (móvil, notificaciones, ruido) o tu <span class='font-bold color-danger-burgundy'>cabeza</span> (resistencia, pereza, mente divagando)?",
+                    options: [
+                        { label: "Mi ambiente: Todo me distrae.", type: 'System' },
+                        { label: "Mi cabeza: Simplemente no quiero empezar.", type: 'Mind' },
+                        { label: "Ambos me afectan por igual.", type: 'Mixed' }
+                    ]
+                },
+                {
+                    text: "Si fallas un día, ¿cuál es tu reacción más común?",
+                    options: [
+                        { label: "Me rindo inmediatamente, siento que arruiné mi racha.", type: 'Mind' },
+                        { label: "Intento empezar de nuevo, pero no he cambiado lo que me hizo fallar.", type: 'System' }
+                    ]
+                },
+                {
+                    text: "Para empezar una tarea difícil, ¿qué te costaría menos cambiar?",
+                    options: [
+                        { label: "Diseñar un ambiente a prueba de fallos (sacar el móvil, preparar la silla, etc.).", type: 'System' },
+                        { label: "Convencerte emocionalmente de que 'tienes que hacerlo'.", type: 'Mind' }
+                    ]
+                },
+                {
+                    text: "Cuando no cumples, ¿cuál es el daño más profundo?",
+                    options: [
+                        { label: "Los resultados perdidos (dinero, tiempo).", type: 'System' },
+                        { label: "La pérdida de fe y confianza en tu propia palabra.", type: 'Mind' }
+                    ]
+                },
+                {
+                    text: "Si tuvieras 5 minutos para arreglar tu disciplina, ¿qué harías?",
+                    options: [
+                        { label: "Escribiría mis metas y me 'automotivaría'.", type: 'Mind' },
+                        { label: "Instalaría un bloqueo de apps y pondría lo necesario frente a mí.", type: 'System' }
+                    ]
+                }
+            ];
+
+            let currentQuestionIndex = 0;
+            let systemScore = 0; // Fallo de Sistema / Entorno
+            let mindScore = 0;   // Fallo de Mente / Identidad
+
+            const quizScreen = document.getElementById('quiz-screen');
+            const resultScreen = document.getElementById('result-screen');
+            const questionText = document.getElementById('question-text');
+            const optionsContainer = document.getElementById('options-container');
+            const progressBarEl = document.getElementById('progress-bar');
+            const progressTextEl = document.getElementById('progress-text');
+            
+            const resultPillarEl = document.getElementById('result-pillar');
+            const resultTitleEl = document.getElementById('result-title');
+            const resultMessageEl = document.getElementById('result-message');
+
+            // 1. Carga la pregunta actual
+            const loadQuestion = () => {
+                if (currentQuestionIndex >= questions.length) {
+                    showResults();
+                    return;
+                }
+
+                const q = questions[currentQuestionIndex];
+                
+                // Actualizar progreso
+                const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
+                progressBarEl.style.width = `${progress}%`;
+                progressTextEl.textContent = `Pregunta ${currentQuestionIndex + 1} de ${questions.length}`;
+
+                // Mostrar pregunta y opciones
+                questionText.innerHTML = q.text;
+                optionsContainer.innerHTML = '';
+
+                q.options.forEach((option) => {
+                    const button = document.createElement('button');
+                    button.className = 'test-option w-full text-left p-4 rounded-lg bg-secondary-dark border border-gray-700 text-white transition duration-200 shadow-sm font-medium';
+                    button.innerHTML = option.label;
+                    button.onclick = () => selectOption(option.type);
+                    optionsContainer.appendChild(button);
+                });
+
+                quizScreen.classList.remove('hidden');
+                resultScreen.classList.add('hidden');
+            };
+
+            // 2. Selecciona una opción, añade el puntaje y avanza
+            const selectOption = (type) => {
+                if (type === 'System') {
+                    systemScore++;
+                } else if (type === 'Mind') {
+                    mindScore++;
+                } else if (type === 'Mixed') {
+                    systemScore++;
+                    mindScore++;
+                }
+
+                quizScreen.classList.add('fade-in');
+                setTimeout(() => {
+                    quizScreen.classList.remove('fade-in');
+                    currentQuestionIndex++;
+                    loadQuestion();
+                }, 300); // Pequeño delay para ver la transición
+            };
+
+            // 3. Muestra los resultados y el diagnóstico
+            const showResults = () => {
+                quizScreen.classList.add('hidden');
+                resultScreen.classList.remove('hidden');
+                progressBarEl.style.width = '100%';
+
+                let pillar, title, message;
+
+                if (systemScore > mindScore && systemScore >= 2) {
+                    // Falla el Sistema (Capítulo 2 y 3 del libro)
+                    pillar = "TU PROBLEMA ES EL SISTEMA / ENTORNO ⚙️";
+                    title = "Dependes de la Fuerza de Voluntad. ¡Estás Luchando Contra tu Entorno!";
+                    message = "Necesitas ingeniería de la acción. Tu entorno te está obligando a fallar. El móvil, las distracciones y la 'fricción' en tus tareas correctas son los enemigos. El libro te enseñará a diseñar un **Sistema Sucio** que hace que la victoria sea la única opción posible. Olvídate de la motivación y arregla tu ambiente.";
+                } else if (mindScore > systemScore && mindScore >= 2) {
+                    // Falla la Mente / Identidad (Capítulo 1, 4, 5 del libro)
+                    pillar = "TU PROBLEMA ES LA MENTE / IDENTIDAD 🧠";
+                    title = "El Auto-Sabotaje es Real. Estás Pagando el Precio de la Incoherencia.";
+                    message = "La lucha es interna. Tienes la información, pero una voz dentro de ti te dice que no eres digno o que 'puedes hacerlo mañana'. Esto mata tu **Confianza Interna**. El libro te da el sistema para reprogramar tu diálogo interno y forjar la **Identidad Invisible** para que actuar bien se sienta natural.";
+                } else {
+                    // Mixto o empate
+                    pillar = "EL DESAFÍO ES MIXTO: SISTEMA Y MENTE ⚖️";
+                    title = "Estás Luchando en Dos Frentes. Necesitas un Enfoque Integral.";
+                    message = "Tanto tu mente como tu entorno están en conflicto. Si arreglas uno, el otro te detiene. Si arreglas uno, el otro te detiene. El libro te ofrece la solución integral para construir la **Fortaleza Silenciosa**, atacando la resistencia mental (Mente) y las distracciones externas (Sistema) simultáneamente. Es la forma más rápida de lograr una consistencia total.";
+                }
+
+                resultPillarEl.textContent = pillar;
+                resultTitleEl.textContent = title;
+                resultMessageEl.textContent = message;
+
+                resultScreen.classList.add('fade-in');
+            };
+
+            // Iniciar al cargar la función
+            loadQuestion();
+        };
+
+
+        // --- Lógica de la Cuenta Regresiva (PERSISTENTE con localStorage) ---
+        const countdown = () => {
+            const COUNTDOWN_KEY = 'offerEndTime';
+            const DURATION_HOURS = 12;
+
+            let endTime = localStorage.getItem(COUNTDOWN_KEY);
+
+            if (!endTime || Number(endTime) < Date.now()) {
+                endTime = Date.now() + (DURATION_HOURS * 60 * 60 * 1000);
+                localStorage.setItem(COUNTDOWN_KEY, endTime);
+            } else {
+                endTime = Number(endTime);
+            }
+
+            const secondsSegment = document.getElementById('seconds-segment');
+            const countdownContainer = document.getElementById('countdown');
+            const countdownParent = countdownContainer ? countdownContainer.closest('.countdown-container') : null;
+            const ctaButtons = document.querySelectorAll('.cta-button-premium');
+
+
+            const updateCountdown = () => {
+                const now = Date.now();
+                let totalMilliseconds = endTime - now;
+                
+                if (totalMilliseconds < 0) {
+                    totalMilliseconds = 0;
+                }
+                
+                let totalSeconds = Math.floor(totalMilliseconds / 1000);
+
+                const hours = Math.floor(totalSeconds / 3600);
+                const minutes = Math.floor((totalSeconds % 3600) / 60);
+                const seconds = totalSeconds % 60;
+
+                const formatTime = (time) => String(time).padStart(2, '0');
+
+                const hoursEl = document.getElementById('hours');
+                const minutesEl = document.getElementById('minutes');
+                const secondsEl = document.getElementById('seconds');
+
+                if (hoursEl) hoursEl.textContent = formatTime(hours);
+                if (minutesEl) minutesEl.textContent = formatTime(minutes);
+                if (secondsEl) secondsEl.textContent = formatTime(seconds);
+
+                if (totalSeconds > 0) {
+                    // Animación sutil en el segmento de segundos (simulado con JavaScript)
+                    setTimeout(updateCountdown, 1000);
+                } else {
+                    // La oferta terminó
+                    if (countdownParent) {
+                        countdownParent.innerHTML = 
+                            `<p class="text-xl md:text-2xl font-black color-danger-burgundy p-4">
+                                ¡LA OFERTA HA EXPIRADO! PRECIO REGULAR APLICADO.
+                            </p>`;
+                    }
+                    
+                    // Actualizar botones de CTA
+                    ctaButtons.forEach(btn => {
+                        if (btn.textContent.includes('$9.99') || btn.textContent.includes('BONUS')) {
+                            btn.textContent = 'COMPRAR EBOOK A PRECIO REGULAR ($24.99)';
+                        }
+                        btn.classList.remove('cta-button-premium'); 
+                        btn.classList.add('bg-gray-700', 'text-gray-400', 'border', 'border-gray-600', 'shadow-none', 'cursor-not-allowed', 'opacity-60');
+                        btn.style.pointerEvents = 'none';
+                    });
+                    
+                    // Aseguramos que el precio en la sección de la oferta se actualiza visualmente
+                    const offerBlock = document.querySelector('.offer-price-block');
+                    if (offerBlock) {
+                        const priceContainer = offerBlock.querySelector('.price-pop');
+                        const strikethrough = offerBlock.querySelector('.price-strikethrough');
+                        
+                        if (priceContainer && strikethrough) {
+                            priceContainer.innerHTML = `
+                                <span class="text-4xl font-bold color-accent-gold mr-1">USD</span>
+                                <span class="text-8xl font-black color-accent-gold leading-none tracking-tighter">
+                                    24
+                                </span>
+                                <span class="text-4xl font-bold color-accent-gold self-start mt-4">
+                                    .99
+                                </span>
+                            `;
+                            strikethrough.style.display = 'none';
+                        }
+                    }
+                }
+            };
+
+            if (countdownContainer) {
+                updateCountdown();
+            }
+        };
+        
+        // --- Lógica para mostrar CTA flotante al hacer scroll (solo en móvil) ---
+        const setupFloatingCta = () => {
+            const floatingCta = document.querySelector('.floating-cta');
+            const OFFER_SECTION_ID = 'offer-section';
+            const offerSection = document.getElementById(OFFER_SECTION_ID);
+            
+            // Solo activar en pantallas pequeñas
+            if (window.innerWidth >= 640 || !floatingCta || !offerSection) {
+                if (floatingCta) {
+                    floatingCta.classList.remove('show');
+                }
+                return;
+            }
+
+            const showCtaOnScroll = () => {
+                const rect = offerSection.getBoundingClientRect();
+                const offerTop = rect.top;
+                
+                // Mostrar si la sección de la oferta aún no ha llegado a la mitad superior de la pantalla
+                if (offerTop < window.innerHeight / 2) {
+                    floatingCta.classList.add('show');
+                } else {
+                    floatingCta.classList.remove('show');
+                }
+            };
+
+            window.addEventListener('scroll', showCtaOnScroll);
+            showCtaOnScroll();
+        };
+
+        // Iniciar todo al cargar la página
+        window.onload = function() {
+            countdown();
+            setupFloatingCta();
+            setupTest(); // Iniciar el Test
+        };
+
+    </script>
+
+</body>
+</html>
